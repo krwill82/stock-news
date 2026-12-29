@@ -1,6 +1,7 @@
 name: Publish
 
 # Runs only for pushes to main, which only the owner and the owner's Claude task can make.
+# GitHub's own actions are locked to exact commits, so a moved version label can't change what runs.
 on:
   push:
     branches: [main]
@@ -10,7 +11,18 @@ permissions:
   contents: read
 
 jobs:
+  # No secrets here. Nothing is published or sent unless this passes.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: node tools/test.js
+
   publish:
+    needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -24,30 +36,32 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
-      - name: Check the code
-        run: node tools/test.js
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - name: Build
         run: node tools/build.js
         env:
           INBOX_PRIVATE_KEY: ${{ secrets.INBOX_PRIVATE_KEY }}
           FEED_PASSPHRASE: ${{ secrets.FEED_PASSPHRASE }}
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: _site
       - id: deploy
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
 
   notify:
-    needs: publish
-    # not on a re-run, so nobody is told the same news twice
-    if: always() && github.event_name == 'push' && github.run_attempt == 1
+    needs: [check, publish]
+    # Only after the checks pass. A failed page update doesn't stop it, or that story's notification would be lost.
+    # Not on a re-run, so nobody is told the same news twice.
+    if: ${{ !cancelled() && needs.check.result == 'success' && github.event_name == 'push' && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
+          persist-credentials: false
       - run: node tools/notify.js
         env:
           BEFORE: ${{ github.event.before }}
