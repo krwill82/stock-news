@@ -1,0 +1,8 @@
+{
+ "repo": "krwill82/stock-news",
+ "contact": "https://krwill82.github.io/stock-news/",
+ "publicKey": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAvc20vLyhBQD6Mldyes25laPNJC8ZCWUsOw0s8XTGmpVMCdKVCFGuUI4CjtRfaqyn/Ue085QPJC4LNgiLiflU98Q3GT/eslo4a0mKQPARKwqDJxi1XzYIaPjnXF2mY62BCpTEmfUnJol3iErbkEFC1nIWTeikOU8Cd1xHv2X33T+5mq0HkwEAaGCtP9egnWORS2WIg9nJttt+QjlfMIS/MRdM9G7gAb2DHqJO5Av/mSaVEnWzRjBXBG0GQzidoQSr2B7RLjlgufULWUceCjEQblmTji0VuRzEaQutM+/GzbyuGpR69LpkLQuyFwJTphu+b2TsgxWAFojp+F69bbcLLTxTpTHm08nf0s331ou4rrIDg4O88YigocM24YWg+bViKnaj1w/ej43Dui98xY9aONf6C7dbOPBscULjbIMD66rM0jf8D01TNLHyM5qjGFEpRn+wRmG4U1EbveE8iUDL6kcuN1GhHFM5PmkvOB79GVfalk/liFr+zz0C+/W2+hL9AgMBAAE=",
+ "vapidPublic": "BE7wVzBL8DVbryq0_oO3lpA-3oWvp9fQVcnjnIJQei_LKwb9elUXz0pwpiNMqYuzdGMyv1ur4NNH2c7ixBS2-nY",
+ "salt": "5Ag3W25o3uMrh9CHVapiKA==",
+ "iterations": 600000
+}
